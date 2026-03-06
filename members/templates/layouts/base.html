@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'styles/main.css' %}">
+    <title>Gym Manager</title>
+</head>
+<body>
+    
+    <div class = 'container'>
+        {% block heading %}
+        {% endblock heading %}
+    </div>
+
+    <div>
+        
+        {% block content %}
+        {% endblock content %}
+    </div>
+    
+    <nav>
+        <ul>
+            <li>
+                <a href="{% url 'index' %}">Home</a>
+            </li>
+            <li>
+                <a href="{% url 'members' %}">Members</a>
+            </li>
+            <li>
+                <a href="{% url 'staff' %}">Staff</a>
+            </li>
+            <li>
+                <a href="{% url 'memberships' %}">Memberships</a>
+            </li>
+            
+        </ul>
+    </nav>
+    
+
+</body>
+</html>

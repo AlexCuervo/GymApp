@@ -1,0 +1,27 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+    <div>    
+        <h1 class = 'title'>{{member}}</h1>
+    </div>    
+{% endblock heading %}
+    
+
+{% block content %}
+    <main class = 'title'>
+        <article>ID: {{member.id}}</article>
+        <article>Active: {{member.active}}</article>
+        <article>Membership: <a href="{% url 'membership_details' member.membership.id %}" class = 'title span'>{{member.membership}}</a></article>
+        <article>Trainer:
+            {% if member.trainer %}
+                <a href="{% url 'staff_details' member.trainer.id %}" class = 'title span'><span>{{member.trainer}}</span></a></article>
+            {% else %}
+                No trainer
+            {% endif %}
+        <article>Phone: {{member.phone}}</article>
+        <article>Mail: {{member.mail}}</article>
+        <article>Address: {{member.address}}</article>
+    </main>
+{% endblock content %}
+    

@@ -1,0 +1,22 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+
+    <h1 class = 'title'>Gym Memberships:</h1>
+    
+{% endblock heading %}
+    
+
+{% block content %} 
+
+    {% for membership in memberships %}
+        <article>
+            <a href="{% url 'membership_details' membership.id %}" class = 'title'>{{membership}}</a>
+        </article>
+    {% endfor %} 
+
+    <div>
+    <a href="{% url 'register_membership' %}" class="title"> CREATE A NEW MEMBERSHIP</a>
+</div>
+{% endblock content %}

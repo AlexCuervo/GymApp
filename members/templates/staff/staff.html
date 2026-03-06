@@ -1,0 +1,23 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+    <div class = 'title'>
+        <h1>Gym Staff:</h1>
+    </div>
+    
+{% endblock heading %}
+    
+
+{% block content %} 
+
+    {% for stf in staff %}
+        <article>
+            <a href="{% url 'staff_details' stf.id %}" class = 'title'>{{stf}}</a>
+        </article>
+    {% endfor %}
+
+    <div>
+    <a href="{% url 'register_staff' %}" class="title"> REGISTER A NEW EMPLOYEE</a>
+</div>
+{% endblock content %}

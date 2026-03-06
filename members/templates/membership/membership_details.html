@@ -1,0 +1,19 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+    <div>    
+        <h1 class = 'title'>{{membership}}</h1>
+    </div>    
+{% endblock heading %}
+    
+
+{% block content %}
+    <main class = 'title'>
+        <article>ID: {{membership.id}}</article>
+        <article>Description: {{membership.description}}</article>
+        <article>Duration: {{membership.duration}}</article>
+        <article>Price: {{membership.price}}</article>
+    </main>
+{% endblock content %}
+    

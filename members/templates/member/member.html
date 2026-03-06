@@ -1,0 +1,26 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+    <div class = 'title'>
+        <h1>Gym Members:</h1>
+    </div>
+    
+{% endblock heading %}
+    
+
+{% block content %} 
+
+<div>
+    
+    {% for member in members %}
+    <article>
+        <a href="{% url 'member_details' member.id %}" class = 'title'>{{member}}</a>
+    </article>
+    {% endfor %}
+</div>
+
+<div>
+    <a href="{% url 'register_member' %}" class="title"> REGISTER NEW MEMBER</a>
+</div>
+{% endblock content %}

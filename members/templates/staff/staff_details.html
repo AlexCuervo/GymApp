@@ -1,0 +1,19 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+    <div>    
+        <h1 class = 'title'>{{employee}}</h1>
+    </div>    
+{% endblock heading %}
+    
+
+{% block content %}
+    <main class = 'title'>
+        <article>ID: {{employee.id}}</article>
+        <article>Phone: {{employee.phone}}</article>
+        <article>Mail: {{employee.mail}}</article>
+        <article>Address: {{employee.address}}</article>
+    </main>
+{% endblock content %}
+    
