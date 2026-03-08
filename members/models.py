@@ -32,7 +32,7 @@ class Members(models.Model):
     # NAME
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
-    member_code = models.PositiveBigIntegerField(max_length= 99999, blank=True, null=True)
+    member_code = models.PositiveBigIntegerField(max_length= 99999, unique=True, blank=True, null=True)
     # photo = models.ImageField()
     
     # CONTACT INFO
@@ -46,8 +46,8 @@ class Members(models.Model):
     trainer = models.ForeignKey(Staff, on_delete=models.SET_NULL, blank=True, null=True)
     
     def save(self, *args, **kwargs):
-        if self.member_code is None:
-            codes = Members.objects.values_list("member_code", flat=True).order_by("member_code")
+        if (self.member_code is None) | (self.member_code == ''):
+            codes = Members.objects.filter(member_code__isnull=False).values_list("member_code", flat=True).distinct().order_by("member_code")
             code = 1
             
             for c in codes:

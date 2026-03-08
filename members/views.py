@@ -39,22 +39,49 @@ def membership_details(request, id):
 
 
 def register_member(request):
-    if request.method == "GET":
-        return render(request, "member/register_member.html", {'form': forms.RegisterMember()})
+    if request.method == "POST":
+        form = forms.RegisterMember(request.POST)
+        if form.is_valid():
+            new_member = form.save(commit=True)
+            return redirect("member_details", new_member.pk)
+        else:
+            return render(request, "member/register_member.html", {"form": form})
     else:
-        new_member = models.Members.objects.create(first_name=request.POST['first_name'], last_name= request.POST['last_name'], member_code=request.POST['member_code'], phone= request.POST['phone'], address= request.POST['address'], membership_id = request.POST['membership'], trainer_id = request.POST['trainer'], mail= request.POST['mail'], active = True)
-        return redirect('member_details', new_member.pk)
+        form = forms.RegisterMember()
+        return render(request, "member/register_member.html", {"form": form})
+
 
 def register_staff(request):
     if request.method == "GET":
         return render(request, "staff/register_staff.html", {'form': forms.RegisterStaff()})
     else:
-        models.Staff.objects.create(first_name= request.POST['first_name'], last_name= request.POST['last_name'], phone= request.POST['phone'], address =request.POST['address'], mail= request.POST['mail'])
+        models.Staff.objects.create(first_name=request.POST['first_name'], last_name=request.POST['last_name'], phone=request.POST['phone'], address=request.POST['address'], mail=request.POST['mail'])
         return redirect('staff')
+
 
 def register_membership(request):
     if request.method == "GET":
         return render(request, "membership/register_membership.html", {'form': forms.CreateMembership()})
     else:
-        models.Memberships.objects.create(name= request.POST['name'], duration= request.POST['duration'], price= request.POST['price'], description= request.POST['description'])
+        models.Memberships.objects.create(
+            name=request.POST['name'], duration=request.POST['duration'], price=request.POST['price'], description=request.POST['description'])
         return redirect('memberships')
+
+
+def _check_member_code(member_code_input):
+    if (member_code_input == '') | (member_code_input is None):
+        codes = models.Members.objects.filter(member_code__isnull=False).values_list(
+            "member_code", flat=True).order_by("member_code")
+        code = 1
+
+        for c in codes:
+            print(code)
+            print(c)
+            if code == c:
+                code += 1
+            else:
+                break
+
+        return code
+    else:
+        return member_code_input

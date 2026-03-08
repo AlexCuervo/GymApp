@@ -10,7 +10,7 @@
 
 {% block content %}
     <main class = 'title'>
-        <article>ID: {{member.id}}</article>
+        <article>Member Code: {{member.member_code}}</article>
         <article>Active: {{member.active}}</article>
         <article>Membership: <a href="{% url 'membership_details' member.membership.id %}" class = 'title span'>{{member.membership}}</a></article>
         <article>Trainer:
