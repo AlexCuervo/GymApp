@@ -1,6 +1,6 @@
 from django.db import models
 # Create your models here.
-    
+
 class Memberships(models.Model):
     name = models.CharField(max_length=200)
     duration = models.PositiveIntegerField()
@@ -9,8 +9,7 @@ class Memberships(models.Model):
     
     def __str__(self):
         return self.name
-    
-    
+
 
 class Staff(models.Model):
     # NAME
@@ -42,7 +41,7 @@ class Members(models.Model):
     
     # MEMBERSHIP
     membership = models.ForeignKey(Memberships, on_delete=models.SET_NULL, null=True, blank=True)
-    active = models.BooleanField()
+    active = models.BooleanField(default=True)
     trainer = models.ForeignKey(Staff, on_delete=models.SET_NULL, blank=True, null=True)
     
     def save(self, *args, **kwargs):

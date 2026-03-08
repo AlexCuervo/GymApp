@@ -52,36 +52,26 @@ def register_member(request):
 
 
 def register_staff(request):
-    if request.method == "GET":
-        return render(request, "staff/register_staff.html", {'form': forms.RegisterStaff()})
+    if request.method == "POST":
+        form = forms.RegisterStaff(request.POST)
+        if form.is_valid():
+            new_staff = form.save(commit=True)
+            return redirect("staff_details", new_staff.pk)
+        else:
+            return render(request, "staff/register_staff.html", {"form": form})
     else:
-        models.Staff.objects.create(first_name=request.POST['first_name'], last_name=request.POST['last_name'], phone=request.POST['phone'], address=request.POST['address'], mail=request.POST['mail'])
-        return redirect('staff')
+        form = forms.RegisterStaff()
+        return render(request, "staff/register_staff.html", {"form": form})
 
 
 def register_membership(request):
-    if request.method == "GET":
-        return render(request, "membership/register_membership.html", {'form': forms.CreateMembership()})
+    if request.method == "POST":
+        form = forms.CreateMembership(request.POST)
+        if form.is_valid():
+            new_membership = form.save(commit=True)
+            return redirect("membership_details", new_membership.pk)
+        else:
+            return render(request, "membership/register_membership.html", {"form": form})
     else:
-        models.Memberships.objects.create(
-            name=request.POST['name'], duration=request.POST['duration'], price=request.POST['price'], description=request.POST['description'])
-        return redirect('memberships')
-
-
-def _check_member_code(member_code_input):
-    if (member_code_input == '') | (member_code_input is None):
-        codes = models.Members.objects.filter(member_code__isnull=False).values_list(
-            "member_code", flat=True).order_by("member_code")
-        code = 1
-
-        for c in codes:
-            print(code)
-            print(c)
-            if code == c:
-                code += 1
-            else:
-                break
-
-        return code
-    else:
-        return member_code_input
+        form = forms.CreateMembership()
+        return render(request, "membership/register_membership.html", {"form": form})
