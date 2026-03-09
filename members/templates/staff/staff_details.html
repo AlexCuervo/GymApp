@@ -16,6 +16,7 @@
         <article>Address: {{employee.address}}</article>
         <article>Register Date: {{employee.register_date}}</article>
         <article>Last Modification: {{employee.last_modify_date}}</article>
+        <a href="{% url 'edit_staff' employee.id %}">EDIT INFO</a>
     </main>
 {% endblock content %}
     

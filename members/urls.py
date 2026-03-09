@@ -15,4 +15,8 @@ urlpatterns = [
     path('register_staff/', views.register_staff, name = 'register_staff'),
     path('register_membership/', views.register_membership, name = 'register_membership'),
     path('register_item/', views.register_item, name = 'register_item'),
+    path('edit_member/<int:id>', views.edit_member, name = 'edit_member'),
+    path('edit_staff/<int:id>', views.edit_staff, name = 'edit_staff'),
+    path('edit_membership/<int:id>', views.edit_membership, name = 'edit_membership'),
+    path('edit_inventory/<int:id>', views.edit_inventory, name = 'edit_inventory'),
 ]

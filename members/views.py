@@ -3,50 +3,19 @@ from . import models, forms
 
 # Create your views here.
 
-
+# HOMEPAGE
 def index(request):
     return render(request, 'index.html')
 
 
+# MEMBERS
 def members_view(request):
     members = models.Members.objects.all()
     return render(request, 'member/member.html', {'members': members})
 
-
-def staff_view(request):
-    staff = models.Staff.objects.all()
-    return render(request, 'staff/staff.html', {'staff': staff})
-
-
-def memberships_view(request):
-    memberships = models.Memberships.objects.all()
-    return render(request, 'membership/membership.html', {'memberships': memberships})
-
-
-def inventory_view(request):
-    inventory = models.Inventory.objects.all()
-    return render(request, 'inventory/inventory.html', {'inventory': inventory})
-
-
 def member_details(request, id):
     member = get_object_or_404(models.Members, id=id)
     return render(request, 'member/member_details.html', {'member': member})
-
-
-def staff_details(request, id):
-    employee = get_object_or_404(models.Staff, id=id)
-    return render(request, 'staff/staff_details.html', {'employee': employee})
-
-
-def membership_details(request, id):
-    membership = get_object_or_404(models.Memberships, id=id)
-    return render(request, 'membership/membership_details.html', {'membership': membership})
-
-
-def inventory_details(request, id):
-    item = get_object_or_404(models.Inventory, id=id)
-    return render(request, 'inventory/inventory_details.html', {'item': item})
-
 
 def register_member(request):
     if request.method == "POST":
@@ -60,6 +29,26 @@ def register_member(request):
         form = forms.RegisterMember()
         return render(request, "member/register_member.html", {"form": form})
 
+def edit_member(request, id):
+    member = get_object_or_404(models.Members, id=id)
+    
+    if request.method == "POST":
+        form = forms.RegisterMember(request.POST, instance=member)
+        if form.is_valid():
+            form.save()
+            return redirect("member_details", member.pk)
+    else:
+        form = forms.RegisterMember(instance=member)
+        return render(request, "member/edit_member.html", {"form":form, "member":member})
+
+# STAFF
+def staff_view(request):
+    staff = models.Staff.objects.all()
+    return render(request, 'staff/staff.html', {'staff': staff})
+
+def staff_details(request, id):
+    employee = get_object_or_404(models.Staff, id=id)
+    return render(request, 'staff/staff_details.html', {'employee': employee})
 
 def register_staff(request):
     if request.method == "POST":
@@ -73,6 +62,27 @@ def register_staff(request):
         form = forms.RegisterStaff()
         return render(request, "staff/register_staff.html", {"form": form})
 
+def edit_staff(request, id):
+    employee = get_object_or_404(models.Staff, id=id)
+    
+    if request.method == "POST":
+        form = forms.RegisterStaff(request.POST, instance=employee)
+        if form.is_valid():
+            form.save()
+            return redirect("staff_details", employee.pk)
+    else:
+        form = forms.RegisterStaff(instance=employee)
+        return render(request, "staff/edit_staff.html", {"form":form, "employee":employee})
+
+
+# MEMBERSHIP
+def memberships_view(request):
+    memberships = models.Memberships.objects.all()
+    return render(request, 'membership/membership.html', {'memberships': memberships})
+
+def membership_details(request, id):
+    membership = get_object_or_404(models.Memberships, id=id)
+    return render(request, 'membership/membership_details.html', {'membership': membership})
 
 def register_membership(request):
     if request.method == "POST":
@@ -86,6 +96,28 @@ def register_membership(request):
         form = forms.CreateMembership()
         return render(request, "membership/register_membership.html", {"form": form})
 
+def edit_membership(request, id):
+    membership = get_object_or_404(models.Memberships, id=id)
+    
+    if request.method == "POST":
+        form = forms.CreateMembership(request.POST, instance=membership)
+        if form.is_valid():
+            form.save()
+            return redirect("membership_details", membership.pk)
+    else:
+        form = forms.CreateMembership(instance=membership)
+        return render(request, "membership/edit_membership.html", {"form":form, "membership":membership})
+
+
+# INVENTORY
+def inventory_view(request):
+    inventory = models.Inventory.objects.all()
+    return render(request, 'inventory/inventory.html', {'inventory': inventory})
+
+def inventory_details(request, id):
+    item = get_object_or_404(models.Inventory, id=id)
+    return render(request, 'inventory/inventory_details.html', {'item': item})
+
 def register_item(request):
     if request.method == "POST":
         form = forms.RegisterItem(request.POST)
@@ -97,3 +129,15 @@ def register_item(request):
     else:
         form = forms.RegisterItem()
         return render(request, "inventory/register_item.html", {"form": form})
+
+def edit_inventory(request, id):
+    item = get_object_or_404(models.Inventory, id=id)
+    
+    if request.method == "POST":
+        form = forms.RegisterItem(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect("inventory_details", item.pk)
+    else:
+        form = forms.RegisterItem(instance=item)
+        return render(request, "inventory/edit_inventory.html", {"form":form, "item":item})

@@ -16,7 +16,7 @@
         <article>Price: {{membership.price}}</article>
         <article>Register Date: {{membership.register_date}}</article>
         <article>Last Modification: {{membership.last_modify_date}}</article>
-        
+        <a href="{% url 'edit_membership' membership.id %}">EDIT INFO</a>
     </main>
 {% endblock content %}
     
