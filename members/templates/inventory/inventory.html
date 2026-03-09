@@ -1,0 +1,22 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+
+    <h1 class = 'title'>Gym Inventory:</h1>
+    
+{% endblock heading %}
+    
+
+{% block content %} 
+
+    {% for item in inventory %}
+        <article>
+            <a href="{% url 'inventory_details' item.id %}" class = 'title'>{{item}}</a>
+        </article>
+    {% endfor %} 
+
+    <div>
+    <a href="{% url 'register_item' %}" class="title">REGISTER A NEW ITEM</a>
+</div>
+{% endblock content %}

@@ -23,6 +23,11 @@ def memberships_view(request):
     return render(request, 'membership/membership.html', {'memberships': memberships})
 
 
+def inventory_view(request):
+    inventory = models.Inventory.objects.all()
+    return render(request, 'inventory/inventory.html', {'inventory': inventory})
+
+
 def member_details(request, id):
     member = get_object_or_404(models.Members, id=id)
     return render(request, 'member/member_details.html', {'member': member})
@@ -36,6 +41,11 @@ def staff_details(request, id):
 def membership_details(request, id):
     membership = get_object_or_404(models.Memberships, id=id)
     return render(request, 'membership/membership_details.html', {'membership': membership})
+
+
+def inventory_details(request, id):
+    item = get_object_or_404(models.Inventory, id=id)
+    return render(request, 'inventory/inventory_details.html', {'item': item})
 
 
 def register_member(request):
@@ -75,3 +85,15 @@ def register_membership(request):
     else:
         form = forms.CreateMembership()
         return render(request, "membership/register_membership.html", {"form": form})
+
+def register_item(request):
+    if request.method == "POST":
+        form = forms.RegisterItem(request.POST)
+        if form.is_valid():
+            new_item = form.save(commit=True)
+            return redirect("inventory_details", new_item.pk)
+        else:
+            return render(request, "inventory/register_item.html", {"form": form})
+    else:
+        form = forms.RegisterItem()
+        return render(request, "inventory/register_item.html", {"form": form})

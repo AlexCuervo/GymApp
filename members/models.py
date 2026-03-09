@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 # Create your models here.
 
 class Memberships(models.Model):
@@ -6,6 +7,9 @@ class Memberships(models.Model):
     duration = models.PositiveIntegerField()
     price = models.PositiveBigIntegerField()
     description = models.TextField(max_length=400, blank=True, null= True)
+    
+    register_date = models.DateTimeField(auto_now_add=True)
+    last_modify_date = models.DateTimeField(auto_now=True)
     
     def __str__(self):
         return self.name
@@ -22,16 +26,19 @@ class Staff(models.Model):
     address = models.TextField(max_length=400)
     mail = models.CharField(max_length=100, blank=True, null=True)
     
+    register_date = models.DateTimeField(auto_now_add=True)
+    last_modify_date = models.DateTimeField(auto_now=True)
+    
     def __str__(self):
         return self.first_name + ' ' + self.last_name
-    
+
 
 class Members(models.Model):
     
     # NAME
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
-    member_code = models.PositiveBigIntegerField(max_length= 99999, unique=True, blank=True, null=True)
+    member_code = models.PositiveBigIntegerField(unique=True, blank=True, null=True)
     # photo = models.ImageField()
     
     # CONTACT INFO
@@ -43,6 +50,9 @@ class Members(models.Model):
     membership = models.ForeignKey(Memberships, on_delete=models.SET_NULL, null=True, blank=True)
     active = models.BooleanField(default=True)
     trainer = models.ForeignKey(Staff, on_delete=models.SET_NULL, blank=True, null=True)
+    
+    register_date = models.DateTimeField(auto_now_add=True)
+    last_modify_date = models.DateTimeField(auto_now=True)
     
     def save(self, *args, **kwargs):
         if (self.member_code is None) | (self.member_code == ''):
@@ -61,3 +71,15 @@ class Members(models.Model):
     
     def __str__(self):
         return self.first_name + ' ' + self.last_name
+
+
+class Inventory(models.Model):
+    item = models.CharField(max_length=100)
+    units = models.PositiveIntegerField()
+    description = models.TextField(max_length=400, blank=True, null= True)
+    
+    register_date = models.DateTimeField(auto_now_add=True)
+    last_modify_date = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return self.item

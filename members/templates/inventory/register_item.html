@@ -1,0 +1,17 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+    <h1 class = 'title'>Register a new Item</h1>
+{% endblock heading %}
+
+{% block content %}
+    <form method="POST" class = "title">
+        {% csrf_token %}
+
+        {{form.as_p}}
+        
+        <button>Save</button>
+    </form>
+{% endblock content %}
+

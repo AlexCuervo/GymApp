@@ -1,0 +1,21 @@
+{% extends 'layouts/base.html' %}
+
+
+{% block heading %}
+    <div>    
+        <h1 class = 'title'>{{item}}</h1>
+    </div>    
+{% endblock heading %}
+    
+
+{% block content %}
+    <main class = 'title'>
+        <article>ID: {{item.id}}</article>
+        <article>Description: {{item.description}}</article>
+        <article>Units: {{item.units}}</article>
+        
+        <article>Register Date: {{item.register_date}}</article>
+        <article>Last Modification: {{item.last_modify_date}}</article>
+    </main>
+{% endblock content %}
+    
