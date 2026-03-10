@@ -56,7 +56,7 @@ class Members(models.Model):
     
     def save(self, *args, **kwargs):
         if (self.member_code is None) | (self.member_code == ''):
-            codes = Members.objects.filter(member_code__isnull=False).values_list("member_code", flat=True).distinct().order_by("member_code")
+            codes = Members.objects.filter(member_code__isnull=False).exclude(id=self.id).values_list("member_code", flat=True).distinct().order_by("member_code")
             code = 1
             
             for c in codes:

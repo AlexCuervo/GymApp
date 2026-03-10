@@ -25,6 +25,7 @@
         <article>Register Date: {{member.register_date}}</article>
         <article>Last Modification: {{member.last_modify_date}}</article>
         <a href="{% url 'edit_member' member.id %}">EDIT INFO</a>
+        <a href="{% url 'delete_member' member.id %}">DELETE</a>
     </main>
 {% endblock content %}
     

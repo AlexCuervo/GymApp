@@ -37,9 +37,16 @@ def edit_member(request, id):
         if form.is_valid():
             form.save()
             return redirect("member_details", member.pk)
+        else:
+            return render(request, "member/edit_member.html", {"form":form, "member":member})
     else:
         form = forms.RegisterMember(instance=member)
         return render(request, "member/edit_member.html", {"form":form, "member":member})
+
+def delete_member(request, id):
+    item = models.Members.objects.filter(id=id).delete()
+    return redirect('members')
+
 
 # STAFF
 def staff_view(request):
@@ -70,9 +77,15 @@ def edit_staff(request, id):
         if form.is_valid():
             form.save()
             return redirect("staff_details", employee.pk)
+        else: 
+            return render(request, "staff/edit_staff.html", {"form":form, "employee":employee})
     else:
         form = forms.RegisterStaff(instance=employee)
         return render(request, "staff/edit_staff.html", {"form":form, "employee":employee})
+
+def delete_staff(request, id):
+    models.Staff.objects.filter(id=id).delete()
+    return redirect('staff')
 
 
 # MEMBERSHIP
@@ -104,9 +117,15 @@ def edit_membership(request, id):
         if form.is_valid():
             form.save()
             return redirect("membership_details", membership.pk)
+        else:
+            return render(request, "membership/edit_membership.html", {"form":form, "membership":membership})
     else:
         form = forms.CreateMembership(instance=membership)
         return render(request, "membership/edit_membership.html", {"form":form, "membership":membership})
+
+def delete_membership(request, id):
+    models.Memberships.objects.filter(id=id).delete()
+    return redirect('memberships')
 
 
 # INVENTORY
@@ -138,6 +157,11 @@ def edit_inventory(request, id):
         if form.is_valid():
             form.save()
             return redirect("inventory_details", item.pk)
+        else:return render(request, "inventory/edit_inventory.html", {"form":form, "item":item})
     else:
         form = forms.RegisterItem(instance=item)
         return render(request, "inventory/edit_inventory.html", {"form":form, "item":item})
+
+def delete_inventory(request, id):
+    models.Inventory.objects.filter(id=id).delete()
+    return redirect('inventory')

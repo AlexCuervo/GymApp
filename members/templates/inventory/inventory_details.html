@@ -17,6 +17,7 @@
         <article>Register Date: {{item.register_date}}</article>
         <article>Last Modification: {{item.last_modify_date}}</article>
         <a href="{% url 'edit_inventory' item.id %}">EDIT INFO</a>
+        <a href="{% url 'delete_inventory' item.id %}">DELETE</a>
     </main>
 {% endblock content %}
     
