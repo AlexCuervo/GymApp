@@ -10,6 +10,13 @@
 
 {% block content %}
     <main class = 'title'>
+        
+        {% if member.photo %}
+            <img src="{{member.photo.url}}" alt="" style="max-width: 200px;">
+        {% else %}
+            <article>No photo available</article>
+        {% endif %}
+            
         <article>Member Code: {{member.member_code}}</article>
         <article>Active: {{member.active}}</article>
         <article>Membership: <a href="{% url 'membership_details' member.membership.id %}" class = 'title span'>{{member.membership}}</a></article>

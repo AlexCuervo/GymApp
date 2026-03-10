@@ -6,7 +6,7 @@
 {% endblock heading %}
 
 {% block content %}
-    <form method="POST" class = "title">
+    <form method="POST" enctype="multipart/form-data" class = "title">
         {% csrf_token %}
 
         {{form.as_p}}

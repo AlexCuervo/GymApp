@@ -19,7 +19,7 @@ def member_details(request, id):
 
 def register_member(request):
     if request.method == "POST":
-        form = forms.RegisterMember(request.POST)
+        form = forms.RegisterMember(request.POST, request.FILES)
         if form.is_valid():
             new_member = form.save(commit=True)
             return redirect("member_details", new_member.pk)
@@ -33,7 +33,7 @@ def edit_member(request, id):
     member = get_object_or_404(models.Members, id=id)
     
     if request.method == "POST":
-        form = forms.RegisterMember(request.POST, instance=member)
+        form = forms.RegisterMember(request.POST, request.FILES, instance=member)
         if form.is_valid():
             form.save()
             return redirect("member_details", member.pk)

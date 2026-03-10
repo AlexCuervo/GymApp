@@ -39,7 +39,7 @@ class Members(models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     member_code = models.PositiveBigIntegerField(unique=True, blank=True, null=True)
-    # photo = models.ImageField()
+    photo = models.ImageField(upload_to="member_photos/", null= True, blank=True)
     
     # CONTACT INFO
     phone = models.PositiveBigIntegerField()

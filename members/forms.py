@@ -8,6 +8,7 @@ class RegisterMember(forms.ModelForm):
         fields = [
             "first_name",
             "last_name",
+            "photo",
             "member_code",
             "phone",
             "address",
@@ -22,6 +23,7 @@ class RegisterMember(forms.ModelForm):
         labels = {
             "first_name": "First Name",
             "last_name": "Last Name",
+            "photo": "Photo",
             "member_code": "Member Code",
             "phone": "Phone Number",
             "address": "Address",

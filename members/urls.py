@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     # home
@@ -29,4 +31,4 @@ urlpatterns = [
     path('edit_inventory/<int:id>', views.edit_inventory, name = 'edit_inventory'),
     path('delete_inventory/<int:id>', views.delete_inventory, name = 'delete_inventory'),
 
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
