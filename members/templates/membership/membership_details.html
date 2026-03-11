@@ -12,7 +12,12 @@
     <main class = 'title'>
         <article>ID: {{membership.id}}</article>
         <article>Description: {{membership.description}}</article>
-        <article>Duration: {{membership.duration}}</article>
+        <article>Duration: 
+            {%if membership.years != 0 %} {{membership.years}} years {% endif %} 
+            {%if membership.months != 0 %} {{membership.months}} months {% endif %} 
+            {%if membership.days != 0 %} {{membership.days}} days {% endif %}
+        </article>
+        
         <article>Price: {{membership.price}}</article>
         <article>Register Date: {{membership.register_date}}</article>
         <article>Last Modification: {{membership.last_modify_date}}</article>

@@ -18,19 +18,35 @@
         {% endif %}
             
         <article>Member Code: {{member.member_code}}</article>
+        
         <article>Active: {{member.active}}</article>
-        <article>Membership: <a href="{% url 'membership_details' member.membership.id %}" class = 'title span'>{{member.membership}}</a></article>
+        
+        <article>Membership: 
+            {% if member.trainer %}
+                <a href="{% url 'membership_details' member.membership.id %}" class = 'title span'>{{member.membership}}</a>
+            {% else %}
+                No active membership
+            {% endif %}
+        </article>
+        
         <article>Trainer:
             {% if member.trainer %}
-                <a href="{% url 'staff_details' member.trainer.id %}" class = 'title span'><span>{{member.trainer}}</span></a></article>
+                <a href="{% url 'staff_details' member.trainer.id %}" class = 'title span'><span>{{member.trainer}}</span></a>
             {% else %}
                 No trainer
             {% endif %}
+        </article>
+
+        <article>Membership active since: {{member.active_date}}</article>
+        <article>Membership expire date: {{member.end_active_date}}</article>
+        <article>Membership days left: {{member.active_days_left}}</article>
+        
         <article>Phone: {{member.phone}}</article>
         <article>Mail: {{member.mail}}</article>
         <article>Address: {{member.address}}</article>
         <article>Register Date: {{member.register_date}}</article>
         <article>Last Modification: {{member.last_modify_date}}</article>
+        <a href="{% url 'buy_membership' member.id %}">BUY MEMBERSHIP</a>
         <a href="{% url 'edit_member' member.id %}">EDIT INFO</a>
         <a href="{% url 'delete_member' member.id %}">DELETE</a>
     </main>

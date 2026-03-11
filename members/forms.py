@@ -1,6 +1,7 @@
 from django import forms
 from . import models
-
+from datetime import date
+from dateutil.relativedelta import relativedelta
 
 class RegisterMember(forms.ModelForm):
     class Meta:
@@ -12,10 +13,7 @@ class RegisterMember(forms.ModelForm):
             "member_code",
             "phone",
             "address",
-            "membership",
-            "trainer",
             "mail",
-            "active",
         ]
         widgets = {
             "address": forms.Textarea(attrs={"rows": 3}),
@@ -27,11 +25,35 @@ class RegisterMember(forms.ModelForm):
             "member_code": "Member Code",
             "phone": "Phone Number",
             "address": "Address",
-            "membership": "Membership",
-            "trainer": "Trainer",
             "mail": "Mail",
-            "active": "Active",
         }
+
+
+class BuyMembership(forms.ModelForm):
+    class Meta:
+        model = models.Members
+        fields = [
+            "membership",
+            "trainer",
+        ]
+        labels = {
+            "membership":"Membership",
+            "trainer":"Trainer",
+        }
+        
+    def save(self, commit=True):
+        member = super().save(commit=False)
+        
+        member.active = True
+        member.active_date = date.today()
+        
+        member.end_active_date = member.active_date + relativedelta(years=member.membership.years, months=member.membership.months,days=member.membership.days)
+        print()
+
+        if commit:
+            member.save()
+        return member
+
 
 
 class RegisterStaff(forms.ModelForm):
@@ -54,12 +76,7 @@ class RegisterStaff(forms.ModelForm):
             "address": "Address",
             "mail": "Mail",
         }
-
-    # first_name = forms.CharField(label="First Name",max_length=50)
-    # last_name = forms.CharField(label="Last Name" ,max_length=50)
-    # phone = forms.IntegerField(label="Phone Number")
-    # address = forms.CharField(label="Address", widget= forms.Textarea, max_length=400)
-    # mail = forms.CharField(label="mail", required=False)
+        
 
 
 class CreateMembership(forms.ModelForm):
@@ -67,23 +84,26 @@ class CreateMembership(forms.ModelForm):
         model = models.Memberships
         fields = [
             "name",
-            "duration",
+            "years",
+            "months",
+            "days",
             "price",
             "description",
+            "trainer",
         ]
         widgets = {
             "description": forms.Textarea(attrs={"rows": 3})
         }
         labels = {
             "name": "Title",
-            "duration": "Duration",
+            "years": "Years",
+            "months": "Months",
+            "days": "Days",
             "price": "Price",
             "description": "Description",
+            "Trainer": "Trainer",
         }
-    # name = forms.CharField(label= "Title" , max_length=50)
-    # duration = forms.IntegerField(label="Duration")
-    # price = forms.IntegerField(label="Price")
-    # description = forms.CharField(label="Description", widget=forms.Textarea, max_length=400, required= False)
+
 
 class RegisterItem(forms.ModelForm):
     class Meta:

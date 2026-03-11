@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from . import models, forms
-
+from datetime import date
 # Create your views here.
 
 # HOMEPAGE
@@ -46,6 +46,20 @@ def edit_member(request, id):
 def delete_member(request, id):
     item = models.Members.objects.filter(id=id).delete()
     return redirect('members')
+
+def buy_membership(request, id):
+    member = get_object_or_404(models.Members, id=id)
+    
+    if request.method == "POST":
+        form = forms.BuyMembership(request.POST, instance=member)
+        if form.is_valid():
+            form.save()
+            return redirect("member_details", member.pk)
+        else:
+            return render(request, "member/edit_member.html", {"form":form, "member":member})
+    else:
+        form = forms.BuyMembership(instance=member)
+        return render(request, "member/edit_member.html", {"form":form, "member":member})
 
 
 # STAFF
@@ -165,3 +179,7 @@ def edit_inventory(request, id):
 def delete_inventory(request, id):
     models.Inventory.objects.filter(id=id).delete()
     return redirect('inventory')
+
+def control_view(request):
+    return render(request, 'attendance_control/control.html')
+

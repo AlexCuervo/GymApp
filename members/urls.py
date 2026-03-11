@@ -12,6 +12,7 @@ urlpatterns = [
     path('register_member/', views.register_member, name = 'register_member'),
     path('edit_member/<int:id>', views.edit_member, name = 'edit_member'),
     path('delete_member/<int:id>', views.delete_member, name = 'delete_member'),
+    path('buy_membership/<int:id>', views.buy_membership, name = 'buy_membership'),
     # staff
     path('staff/', views.staff_view, name = 'staff'),
     path('staff/<int:id>', views.staff_details, name = 'staff_details'),
@@ -30,5 +31,7 @@ urlpatterns = [
     path('register_item/', views.register_item, name = 'register_item'),
     path('edit_inventory/<int:id>', views.edit_inventory, name = 'edit_inventory'),
     path('delete_inventory/<int:id>', views.delete_inventory, name = 'delete_inventory'),
+    # attendance control 
+    path('control/', views.control_view, name = 'control'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
